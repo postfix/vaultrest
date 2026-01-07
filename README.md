@@ -13,13 +13,41 @@ Encrypted, differential home-directory backups for Debian desktops using Restic.
 - mounted backup disk
 - systemd
 
-## Setup
-1. Copy config/restic.env.example → /etc/restic/restic.env
-2. Create password file:
-   sudo install -m600 home.pass /etc/restic/home.pass
-3. Initialize repo:
-   restic init
-4. Enable timer
+## Repository structure
 
-## Restore
-See docs/RESTORE.md
+```
+vaultrest/
+├── README.md              # Quick start + overview
+├── INSTALL.md             # FULL installation & setup guide
+├── RESTORE.md             # FULL restore & disaster recovery guide
+├── SECURITY.md            # Threat model, key handling
+├── LICENSE
+│
+├── config/
+│   ├── excludes.txt
+│   └── restic.env.example
+│
+├── scripts/
+│   ├── backup.sh
+│   ├── check-mount.sh
+│   ├── prune.sh
+│   └── restore.sh
+│
+├── systemd/
+│   ├── restic-backup.service
+│   └── restic-backup.timer
+│
+└── docs/
+    └── OPERATIONS.md      # Advanced ops (disk loss, migration, audits)
+```
+
+## Quick Start
+
+For installation instructions, see [INSTALL.md](docs/INSTALL.md).
+
+For restore procedures, see [RESTORE.md](docs/RESTORE.md).
+
+For security considerations, see [SECURITY.md](SECURITY.md).
+
+
+

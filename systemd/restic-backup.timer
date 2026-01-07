@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Home Backup
+
+[Timer]
+OnCalendar=02:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+
